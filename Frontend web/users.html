@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Users</title>
+<link rel="stylesheet" href="/css/user.css">
+</head>
+<body>
+
+<header>
+  <h2>Users</h2>
+  <a href="profile.html">Profile</a>
+  <button id="logoutBtn">Logout</button>
+</header>
+
+<div class="user-container" id="userList">
+  <!-- Users will load here -->
+</div>
+<footer>
+  &copy; 2025 Matrimonial Web. All rights reserved.
+</footer>
+
+<script>
+  
+// USERS
+
+const token = localStorage.getItem("token");
+const userId = Number(localStorage.getItem("userId"));
+
+if (!token || !userId) {
+  alert("Please login first!");
+  window.location.href = "login.html";
+}
+
+// Logout button
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("userId");
+  window.location.href = "login.html";
+});
+
+// Load all users except logged-in user
+async function loadUsers() {
+  try {
+    const res = await fetch("http://localhost:3000/users", { 
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+    const allUsers = await res.json();
+
+    const userListDiv = document.getElementById("userList");
+    userListDiv.innerHTML = "";
+
+    if (allUsers.length === 0) {
+      userListDiv.innerHTML = "<p style='text-align:center'>No other users found.</p>";
+      return;
+    }
+
+    allUsers.forEach(user => {
+      if (user.id === userId) return; // skip self
+
+      const div = document.createElement("div");
+      div.classList.add("user-card");
+
+      div.innerHTML = `
+        <div class="user-info">
+          <strong>Name:</strong> ${user.name}<br>
+          <strong>Email:</strong> ${user.email}<br>
+          <strong>City:</strong> ${user.city || "-"}<br>
+          <strong>Age:</strong> ${user.age || "-"}<br>
+          <strong>Gender:</strong> ${user.gender || "-"}<br>
+          <strong>Height:</strong> ${user.height || "-"}<br>
+          <strong>Education:</strong> ${user.education || "-"}<br>
+          <strong>Work:</strong> ${user.work || "-"}<br>
+          <strong>Interests:</strong> ${user.interests || "-"}<br>
+        </div>
+        <button class="like-btn" data-id="${user.id}">Like</button>
+      `;
+
+      userListDiv.appendChild(div);
+    });
+
+    // Add like button events
+    document.querySelectorAll(".like-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const likedUserId = btn.getAttribute("data-id");
+        try {
+          const res = await fetch("http://localhost:3000/like", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({ likedUserId })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            btn.innerText = "Liked";
+            btn.disabled = true;
+          } else {
+            alert(data.message || "Failed to like user");
+          }
+        } catch (err) {
+          alert("Server error while liking user");
+        }
+      });
+    });
+
+  } catch (err) {
+    console.error("Error loading users:", err);
+    alert("Server error while loading users");
+  }
+}
+
+// Call on page load
+loadUsers();
+</script>
+
+</body>
+</html>

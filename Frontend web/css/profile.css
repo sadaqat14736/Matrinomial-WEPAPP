@@ -1,0 +1,117 @@
+/* RESET + BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* General body */
+  body {
+      font-family:  'DM sans fallback ';
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+    
+
+  header {
+   background: linear-gradient(to right, #fb406c, #ffffff);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header h2 {
+    margin: 0;
+  }
+
+  header button, header a {
+    padding: 8px 15px;
+    background: white;
+    color: #fb406c;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  header button:hover, header a:hover {
+    background: #ddd;
+  }
+    /* Profile container */
+    .profile-container {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 30px 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      /* border:3px solid #fb406c; */
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    form input{
+      border: 2px solid #fb406c;
+    }
+    input, button {
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #fb406c;
+    }
+
+    button[type="submit"] {
+      background-color: #fb406c;
+      font-size: 20px;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button[type="submit"]:hover {
+       background: linear-gradient(135deg, #fb406c,white);
+       color: black;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      color: red;
+      font-weight: bold;
+    }
+
+    .readonly {
+      background-color: #e9ecef;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      background: linear-gradient(to right, #fb406c, #ffffff);
+      color: black;
+      font-size: 14px;
+    }
+

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="auth-container">
+    <h2>Create Account</h2>
+    <!-- Signup Form -->
+    <form id="signupForm" class="auth-form">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="text" id="city" placeholder="City" required>
+      <button type="submit">Signup</button>
+    </form>
+
+    <div class="text-auth">
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+ 
+<script>
+  
+
+// SIGNUP
+
+document.getElementById("signupForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const city = document.getElementById("city").value.trim();
+
+  try {
+    const res = await fetch("http://localhost:3000/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password, city }),
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      alert("✅ Signup Successful! Please login now.");
+      window.location.href = "login.html"; // redirect after success
+    } else {
+      alert("❌ " + (data.message || "Signup failed"));
+    }
+  } catch (err) {
+    alert("⚠️ Server error, try again later.");
+    console.error(err);
+  }
+});
+
+
+</script>
+</body>
+</html>

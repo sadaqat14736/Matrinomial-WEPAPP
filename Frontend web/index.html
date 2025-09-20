@@ -1,0 +1,75 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELLO</title>
+    <style>
+        * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+       font-family: 'DM sans fallback ';
+      background: url("./assets/hero\ \(1\).webp") no-repeat center center/cover;
+      position: relative;
+    }
+    
+    .text-auth{
+        position: absolute;
+        bottom:50px;
+        
+    }
+    .para{
+        width: 250px;
+        height: 40px;
+        background-color:#fb406c;
+        font-size: 22px;
+        color: white;
+        margin-top: 10px;
+        text-align: center;
+        padding: 5px;
+        border-radius: 30px;
+        /* border: 2px solid white; */
+        letter-spacing: 0.4px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+    .para:hover{
+      background-color: transparent;
+      color: white;
+      border: 3px solid #fb406c;
+    }
+
+    </style>
+ </head>
+ <body>
+     <div>
+      <img src="./assets/lg.svg" alt="">
+     </div>
+    
+    <div class="text-auth">
+     <p class="para" id="signupText">Signup with Email</p>
+     <p class="para" id="loginText">Continue with Login</p>
+    </div>
+    
+   <script>
+  // Signup click → redirect signup.html
+  document.getElementById("signupText").addEventListener("click", function() {
+    window.location.href = "signup.html";
+  });
+
+  // Login click → redirect login.html
+  document.getElementById("loginText").addEventListener("click", function() {
+    window.location.href = "login.html";
+  });
+   </script>
+
+ </body>
+ </html>

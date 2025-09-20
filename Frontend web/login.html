@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="auth-container">
+    <h2>Welcome Back</h2>
+    <!-- ✅ Removed action & method -->
+    <form class="auth-form">
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="text-auth">
+      <p>Don't have an account? <a href="signup.html">Signup</a></p>
+    </div>
+  </div>
+
+  <script>
+    
+// LOGIN    
+
+ 
+  
+document.querySelector(".auth-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = e.target.querySelector('input[name="email"]').value;
+  const password = e.target.querySelector('input[name="password"]').value;
+
+  try {
+    const res = await fetch("http://localhost:3000/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      // ✅ Save token in localStorage
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("userId", data.userId);
+      alert("Login successful!");
+      window.location.href = "profile.html"; // redirect to profile page
+    } else {
+      alert(data.message || "Login failed");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("⚠️ Server error, try again later.");
+  }
+});
+
+  </script>
+
+</body>
+</html>

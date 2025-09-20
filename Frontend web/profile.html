@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+
+  <header>
+  <h1>My Profile</h1>
+  <a href="users.html">users</a>
+  <button id="logoutBtn">Logout</button>
+</header>
+
+<div class="profile-container">
+  <h2>Your Profile</h2>
+  <form id="profileForm">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="email" name="email" placeholder="Email" readonly class="readonly">
+    <input type="text" name="city" placeholder="City">
+    <input type="number" name="age" placeholder="Age">
+    <input type="text" name="gender" placeholder="Gender">
+    <input type="text" name="height" placeholder="Height">
+    <input type="text" name="education" placeholder="Education">
+    <input type="text" name="work" placeholder="Work">
+    <input type="text" name="interests" placeholder="Interests">
+    <button type="submit">Update Profile</button>
+  </form>
+  <div class="message" id="message"></div>
+</div>
+
+
+<footer>
+  &copy; 2025 Matrimonial Web. All rights reserved.
+</footer>
+
+<script>
+  
+
+// PROFILE
+
+// Logout
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("userId");
+  window.location.href = "login.html";
+});
+
+const token = localStorage.getItem("token");
+const userId = localStorage.getItem("userId");
+
+if (!token || !userId) {
+  alert("Please login first!");
+  window.location.href = "login.html";
+}
+
+// Load profile
+async function loadProfile() {
+  try {
+    const res = await fetch(`http://localhost:3000/profile/${userId}`, {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      document.querySelector('input[name="name"]').value = data.name || "";
+      document.querySelector('input[name="email"]').value = data.email || "";
+      document.querySelector('input[name="city"]').value = data.city || "";
+      document.querySelector('input[name="age"]').value = data.age || "";
+      document.querySelector('input[name="gender"]').value = data.gender || "";
+      document.querySelector('input[name="height"]').value = data.height || "";
+      document.querySelector('input[name="education"]').value = data.education || "";
+      document.querySelector('input[name="work"]').value = data.work || "";
+      document.querySelector('input[name="interests"]').value = data.interests || "";
+    } else {
+      alert(data.message || "Error fetching profile");
+    }
+  } catch (err) {
+    alert("Server error while fetching profile.");
+    console.error(err);
+  }
+}
+
+// Update profile
+document.getElementById("profileForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const formData = {
+    name: e.target.name.value,
+    city: e.target.city.value,
+    age: e.target.age.value,
+    gender: e.target.gender.value,
+    height: e.target.height.value,
+    education: e.target.education.value,
+    work: e.target.work.value,
+    interests: e.target.interests.value
+  };
+
+  try {
+    const res = await fetch("http://localhost:3000/update-profile", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify(formData)
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      document.getElementById("message").innerText = "Profile updated successfully!";
+    } else {
+      alert(data.message || "Failed to update profile");
+    }
+  } catch (err) {
+    alert("Server error while updating profile.");
+    console.error(err);
+  }
+});
+
+// Load profile on page load
+loadProfile();
+</script>
+</body>
+</html>
